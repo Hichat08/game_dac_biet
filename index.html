@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Tài Xỉu Nhậu - Premium Lounge</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@400;600;800;900&family=Rowdies:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #fbbf24;
+            --bg-dark: #020205;
+            --glass: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.08);
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-dark);
+            color: #ffffff;
+            margin: 0;
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .font-bangers { font-family: 'Bangers', cursive; }
+        .font-rowdies { font-family: 'Rowdies', cursive; }
+
+        /* Sophisticated Mesh Background */
+        .mesh-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(30, 64, 175, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(153, 27, 27, 0.15) 0px, transparent 50%),
+                radial-gradient(at 50% 50%, rgba(17, 24, 39, 1) 0px, transparent 100%);
+            filter: blur(100px);
+            opacity: 0.9;
+        }
+
+        /* Compact Glassmorphism */
+        .glass {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+        }
+
+        /* 3D Dice - Compact Version */
+        .dice-container { perspective: 800px; }
+        .dice {
+            position: relative;
+            width: 44px;
+            height: 44px;
+            transform-style: preserve-3d;
+            transition: transform 1s cubic-bezier(0.2, 0.8, 0.2, 1.1);
+        }
+        .dice-side {
+            position: absolute;
+            width: 44px;
+            height: 44px;
+            background: #ffffff;
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: inset 0 0 12px rgba(0,0,0,0.15), 0 0 15px rgba(255,255,255,0.05);
+        }
+        .side-1 { transform: translateZ(22px); }
+        .side-2 { transform: rotateY(180deg) translateZ(22px); }
+        .side-3 { transform: rotateY(90deg) translateZ(22px); }
+        .side-4 { transform: rotateY(-90deg) translateZ(22px); }
+        .side-5 { transform: rotateX(90deg) translateZ(22px); }
+        .side-6 { transform: rotateX(-90deg) translateZ(22px); }
+
+        .dot { width: 7px; height: 7px; background: #0f172a; border-radius: 50%; }
+        .dots-grid { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); width: 75%; height: 75%; gap: 1px; }
+        
+        @media (orientation: portrait) {
+          .portrait-warning { display: flex !important; }
+        }
+        
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+        .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Splash Animation - More Elegant */
+        .phase-splash {
+            animation: elegantIn 1s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+        }
+        @keyframes elegantIn {
+            0% { transform: scale(0.9); opacity: 0; filter: blur(10px); }
+            100% { transform: scale(1); opacity: 1; filter: blur(0px); }
+        }
+
+        /* Glowing selection */
+        .glow-big { box-shadow: 0 0 30px rgba(220, 38, 38, 0.3); }
+        .glow-small { box-shadow: 0 0 30px rgba(37, 99, 235, 0.3); }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "react": "https://esm.sh/react@^19.2.4",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.40.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body>
+    <div class="mesh-bg"></div>
+    <div id="root"></div>
+    <div class="portrait-warning fixed inset-0 bg-black z-[9999] hidden flex-col items-center justify-center text-center p-10">
+        <div class="animate-pulse mb-6 text-6xl opacity-50">🔄</div>
+        <h2 class="text-xl font-rowdies text-yellow-500 uppercase tracking-widest">Xoay ngang màn hình</h2>
+        <p class="text-slate-500 mt-2 text-sm font-medium">Để trải nghiệm không gian sòng bài đẳng cấp!</p>
+    </div>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
